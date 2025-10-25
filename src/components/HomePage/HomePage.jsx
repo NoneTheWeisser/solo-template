@@ -1,6 +1,5 @@
 import useStore from '../../zustand/store'
 
-
 function HomePage() {
   const user = useStore((state) => state.user);
   const logOut = useStore((state) => state.logOut);
