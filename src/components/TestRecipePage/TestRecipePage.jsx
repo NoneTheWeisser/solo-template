@@ -1,6 +1,7 @@
 import React from "react";
 import AddRecipeForm from "../AddRecipeForm/AddRecipeForm";
 import CloudifyUploadForm from "../CloudinaryForm/CloudifyUploadForm";
+import TestRecipeList from "../TestRecipePage/TestRecipeList"
 
 export default function TestRecipePage() {
   return (
@@ -9,6 +10,7 @@ export default function TestRecipePage() {
       <p>Testing RichTextEditor + Cloudinary upload together</p>
       <AddRecipeForm />
       <CloudifyUploadForm />
+      <TestRecipeList />
     </div>
   );
 }

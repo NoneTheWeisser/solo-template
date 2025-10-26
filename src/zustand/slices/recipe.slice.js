@@ -4,13 +4,22 @@ const createRecipeSlice = (set, get) => ({
   recipes: [],
   addRecipe: async (recipeData) => {
     try {
-      const res = await axios.post("/api/recipes", recipeData);
+      const response = await axios.post("/api/recipes", recipeData);
       set((state) => ({
-        rescipes: [...state.recipes, res.data],
+        recipes: [...state.recipes, response.data],
       }));
-      console.log("Recipes Added:", res.data);
+      console.log("Recipes Added:", response.data);
     } catch (error) {
       console.error("Error adding recipe:", error);
+    }
+  },
+
+  fetchRecipes: async () => {
+    try {
+      const response = await axios.get("/api/recipes");
+      set({ recipes: response.data });
+    } catch (error) {
+      console.error("Error fetching recipes:", error);
     }
   },
 });
