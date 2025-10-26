@@ -1,13 +1,25 @@
 import React, { useState } from "react";
 import RichTextEditor from "./RichTextEditor";
+import useStore from "../../zustand/store";
+import axios from "axios";
 
 export default function AddRecipeForm() {
   const [instructions, setInstructions] = useState("");
-  const [imageUrl, setImageUrl] = useState(null);
+  const [imageUrl, setImageUrl] = useState("");
+  const addRecipe = useStore((state) => state.addRecipe);
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    console.log({ instructions, imageUrl });
+
+    if (!instructions && !imageUrl)
+      return alert("Please add instructions or an image");
+
+    console.log("Submitting recipe:", { instructions, image_url: imageUrl }); // 👀
+
+    addRecipe({ instructions, image_url: imageUrl });
+
+    setInstructions("");
+    setImageUrl("");
   };
 
   const openCloudinaryWidget = () => {
