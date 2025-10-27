@@ -6,6 +6,7 @@ function HomePage() {
 
   return (
     <>
+      <h1>Welcome {user.username}!</h1>
       <h2>Home Page</h2>
       <p>Your username is: {user.username}</p>
       <p>Your ID is: {user.id}</p>
