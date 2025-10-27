@@ -6,9 +6,7 @@ import axios from "axios";
 export default function AddRecipeForm() {
   const [instructions, setInstructions] = useState("");
   const [imageUrl, setImageUrl] = useState("");
-  const [ingredients, setIngredients] = useState([
-    { quantity: "", unit: "", name: "" },
-  ]);
+  const [ingredients, setIngredients] = useState([{ quantity: "", unit: "", name: "" },]);
   const addRecipe = useStore((state) => state.addRecipe);
 
   // ingredients
@@ -88,9 +86,7 @@ export default function AddRecipeForm() {
               handleIngredientChange(index, "name", e.target.value)
             }
           />
-          <button type="button" onClick={() => removeIngredient(index)}>
-            ✖
-          </button>
+          <button type="button" onClick={() => removeIngredient(index)}> ✖ </button>
         </div>
       ))}
       <button type="button" onClick={addIngredient}>
@@ -112,7 +108,7 @@ export default function AddRecipeForm() {
           </div>
         )}
       </div>
-      {ingredients.length > 0 && (
+      {ingredients.length > 1 && (
         <div style={{ marginTop: "1rem" }}>
           <h4>Ingredient Preview:</h4>
           <ul>
