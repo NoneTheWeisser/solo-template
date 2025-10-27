@@ -30,13 +30,3 @@ export default function RecipeList() {
     </div>
   );
 }
-
-// dangerouslySetInnerHTML
-// <li key={recipe.id}>
-//   {recipe.image_url && (
-//     <div>
-//       <img src={recipe.image_url} width={100} alt="Recipe" />
-//     </div>
-//   )}
-//   <div dangerouslySetInnerHTML={{ __html: recipe.instructions }} />
-// </li>

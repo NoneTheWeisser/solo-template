@@ -108,6 +108,7 @@ export default function AddRecipeForm() {
           </div>
         )}
       </div>
+      {/* set to >1 right now so it doesn't show up on page load. */}
       {ingredients.length > 1 && (
         <div style={{ marginTop: "1rem" }}>
           <h4>Ingredient Preview:</h4>
