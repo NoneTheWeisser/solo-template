@@ -3,7 +3,7 @@ import useStore from "../../zustand/store";
 import { useState } from "react";
 import { useScript} from "../../hooks/useScript";
 
-function CloudifyUploadForm() {
+function CloudUploadForm() {
   const [localState, setLocalState] = useState({
     file_url: null,
     file_type: "image",
@@ -92,4 +92,4 @@ function CloudifyUploadForm() {
   };
 }
 
-export default CloudifyUploadForm;
+export default CloudUploadForm;

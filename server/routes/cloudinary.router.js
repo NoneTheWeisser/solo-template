@@ -1,11 +1,8 @@
 const express = require("express");
-const multer = require("multer");
 const { v2: cloudinary } = require("cloudinary");
-const fs = require("fs");
 require("dotenv").config();
 
 const router = express.Router()
-const upload = multer({ dest: "uploads/" });
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
@@ -15,12 +12,13 @@ cloudinary.config({
 
 
 
-router.post("/upload", upload.single("image"), async (req, res) => {
+router.post("/upload", async (req, res) => {
   try {
-    const result = await cloudinary.uploader.upload(req.file.path);
-    fs.unlinkSync(req.file.path); // clean up temp file
+    const { imageUrl } = req.body;
+    if (!imageUrl) {
+      return res.status(400).json({error:"no image url provided"})
+    }
 
-    res.json({ url: result.secure_url });
   } catch (error) {
     console.error("Cloudinary upload error:", error);
     res.status(500).json({ error: "Image upload failed" });

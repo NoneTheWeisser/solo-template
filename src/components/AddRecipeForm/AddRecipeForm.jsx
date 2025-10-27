@@ -31,7 +31,7 @@ export default function AddRecipeForm() {
     if (!instructions && !imageUrl)
       return alert("Please add instructions or an image");
 
-    console.log("Submitting recipe:", { instructions, image_url: imageUrl }); // 👀
+    console.log("Submitting recipe:", { instructions, image_url: imageUrl }); 
 
     addRecipe({ instructions, image_url: imageUrl, ingredients });
 
